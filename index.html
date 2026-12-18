@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>旅遊王國 TravelKingdom — 探索世界每個角落</title>
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <style>
+    /* ---- Hero Carousel ---- */
+    .hero-carousel .carousel-item {
+      height: 90vh;
+      min-height: 500px;
+    }
+    .hero-carousel .carousel-item img {
+      object-fit: cover;
+      height: 100%;
+      width: 100%;
+      filter: brightness(0.55);
+    }
+    .hero-carousel .carousel-caption {
+      bottom: 50%;
+      transform: translateY(50%);
+    }
+
+    /* ---- Search Box Float ---- */
+    .search-section {
+      margin-top: -60px;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* ---- Section Title ---- */
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 4px;
+      background: var(--bs-warning);
+      margin: 12px auto 0;
+      border-radius: 2px;
+    }
+
+    /* ---- Destination Cards ---- */
+    .dest-card img {
+      height: 220px;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .dest-card:hover img { transform: scale(1.05); }
+    .dest-card { overflow: hidden; }
+
+    /* ---- Package Card Hover ---- */
+    .pkg-card { transition: box-shadow 0.3s; }
+    .pkg-card:hover { box-shadow: 0 8px 32px rgba(0,119,182,.18) !important; }
+
+    /* ---- Why Us Icons ---- */
+    .why-icon {
+      width: 70px; height: 70px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem;
+      margin: 0 auto 1rem;
+    }
+
+    /* ---- Testimonial ---- */
+    .testimonial-card { border-left: 4px solid #0077b6; }
+
+    /* ---- Footer Links ---- */
+    footer a { color: #adb5bd; text-decoration: none; }
+    footer a:hover { color: #fff; }
+    .social-icon {
+      width: 36px; height: 36px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid #495057; transition: background .2s;
+    }
+    .social-icon:hover { background: #0077b6 !important; border-color: #0077b6; color: #fff !important; }
+
+    /* ---- Back to Top ---- */
+    #backToTop {
+      position: fixed; bottom: 30px; right: 30px;
+      z-index: 999; display: none;
+      width: 44px; height: 44px; padding: 0;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ==============================================
+     TOAST — 加入願望清單
+=============================================== -->
+<div class="position-fixed top-0 end-0 p-3" style="z-index:1200">
+  <div id="wishlistToast" class="toast align-items-center text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="d-flex">
+      <div class="toast-body"><i class="bi bi-heart-fill me-2"></i>已加入願望清單！</div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+  </div>
+</div>
+
+<!-- ==============================================
+     NAVBAR
+=============================================== -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+  <div class="container">
+
+    <a class="navbar-brand fw-bold fs-4" href="index.html">
+      <i class="bi bi-globe-americas me-1 text-warning"></i>旅遊<span class="text-warning">王國</span>
+    </a>
+
+    <!-- Mobile: Offcanvas Search Toggle -->
+    <button class="btn btn-outline-warning btn-sm d-lg-none ms-auto me-2"
+            data-bs-toggle="offcanvas" data-bs-target="#mobileSearch">
+      <i class="bi bi-search"></i>
+    </button>
+
+    <!-- Hamburger -->
+    <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#mainNav"
+            aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="index.html">
+            <i class="bi bi-house-door me-1"></i>首頁
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="destinations.html">
+            <i class="bi bi-map me-1"></i>目的地
+          </a>
+        </li>
+        <!-- Dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button"
+             data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-suitcase2 me-1"></i>旅遊套裝
+          </a>
+          <ul class="dropdown-menu dropdown-menu-dark">
+            <li><a class="dropdown-item" href="packages.html#beach"><i class="bi bi-umbrella me-2"></i>海島度假</a></li>
+            <li><a class="dropdown-item" href="packages.html#culture"><i class="bi bi-bank me-2"></i>文化深度遊</a></li>
+            <li><a class="dropdown-item" href="packages.html#adventure"><i class="bi bi-mountains me-2"></i>冒險探索</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-warning" href="packages.html#deals"><i class="bi bi-lightning-charge me-2"></i>限時優惠</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="about.html"><i class="bi bi-people me-1"></i>關於我們</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html"><i class="bi bi-envelope me-1"></i>聯絡我們</a></li>
+      </ul>
+
+      <div class="d-flex gap-2 align-items-center">
+        <div class="d-none d-lg-block">
+          <div class="input-group input-group-sm">
+            <input type="text" class="form-control" placeholder="搜尋目的地…">
+            <button class="btn btn-warning" type="button"><i class="bi bi-search"></i></button>
+          </div>
+        </div>
+        <a href="booking.html" class="btn btn-warning btn-sm fw-semibold">
+          <i class="bi bi-calendar-check me-1"></i>立即訂購
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ==============================================
+     OFFCANVAS — 手機版搜尋側欄
+=============================================== -->
+<div class="offcanvas offcanvas-top" tabindex="-1" id="mobileSearch" aria-labelledby="mobileSearchLabel">
+  <div class="offcanvas-header bg-dark text-white">
+    <h5 class="offcanvas-title" id="mobileSearchLabel"><i class="bi bi-search me-2"></i>搜尋目的地</h5>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <div class="input-group mb-3">
+      <input type="text" class="form-control form-control-lg" placeholder="輸入城市、國家或景點名稱…">
+      <button class="btn btn-primary" type="button"><i class="bi bi-search"></i> 搜尋</button>
+    </div>
+    <p class="text-muted small mb-2">熱門搜尋：</p>
+    <div class="d-flex flex-wrap gap-2">
+      <a href="#" class="badge bg-light text-dark text-decoration-none border">日本東京</a>
+      <a href="#" class="badge bg-light text-dark text-decoration-none border">巴黎</a>
+      <a href="#" class="badge bg-light text-dark text-decoration-none border">馬爾地夫</a>
+      <a href="#" class="badge bg-light text-dark text-decoration-none border">峇里島</a>
+      <a href="#" class="badge bg-light text-dark text-decoration-none border">紐西蘭</a>
+    </div>
+  </div>
+</div>
+
+<!-- ==============================================
+     HERO CAROUSEL
+=============================================== -->
+<section class="hero-carousel">
+  <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="5000">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+    </div>
+    <div class="carousel-inner h-100">
+      <!-- Slide 1 -->
+      <div class="carousel-item active h-100">
+        <img src="https://picsum.photos/id/1040/1600/900" alt="日本富士山" class="d-block w-100 h-100">
+        <div class="carousel-caption text-start">
+          <span class="badge bg-warning text-dark mb-2 fs-6">最新行程</span>
+          <h1 class="display-4 fw-bold">探索日本之美</h1>
+          <p class="lead d-none d-md-block">從東京繁華到京都古韻，感受千年文化的魅力</p>
+          <div class="d-flex gap-3 mt-3">
+            <a href="packages.html" class="btn btn-warning btn-lg fw-bold">查看行程</a>
+            <a href="#video-section" class="btn btn-outline-light btn-lg"><i class="bi bi-play-circle me-1"></i>觀看影片</a>
+          </div>
+        </div>
+      </div>
+      <!-- Slide 2 -->
+      <div class="carousel-item h-100">
+        <img src="https://picsum.photos/id/1015/1600/900" alt="歐洲阿爾卑斯山" class="d-block w-100 h-100">
+        <div class="carousel-caption">
+          <span class="badge bg-danger mb-2 fs-6"><i class="bi bi-lightning-charge-fill me-1"></i>限時特價</span>
+          <h1 class="display-4 fw-bold">歐洲深度之旅</h1>
+          <p class="lead d-none d-md-block">阿爾卑斯山的壯麗，萊茵河的浪漫</p>
+          <a href="packages.html#europe" class="btn btn-danger btn-lg fw-bold">搶購優惠</a>
+        </div>
+      </div>
+      <!-- Slide 3 -->
+      <div class="carousel-item h-100">
+        <img src="https://picsum.photos/id/1049/1600/900" alt="馬爾地夫海島" class="d-block w-100 h-100">
+        <div class="carousel-caption text-end">
+          <span class="badge bg-info mb-2 fs-6">人氣首選</span>
+          <h1 class="display-4 fw-bold">夢幻海島假期</h1>
+          <p class="lead d-none d-md-block">碧藍海水、白沙灘，放下一切的完美療癒</p>
+          <a href="packages.html#beach" class="btn btn-info btn-lg fw-bold text-white">立即預訂</a>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">上一張</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">下一張</span>
+    </button>
+  </div>
+</section>
+
+<!-- ==============================================
+     SEARCH SECTION（浮在 Hero 上）
+=============================================== -->
+<section class="search-section">
+  <div class="container">
+    <div class="card shadow-lg border-0 rounded-4">
+      <div class="card-body p-4">
+        <div class="row g-3 align-items-end">
+          <div class="col-12 col-md-3">
+            <label class="form-label fw-semibold small text-muted"><i class="bi bi-geo-alt me-1"></i>目的地</label>
+            <select class="form-select">
+              <option selected>選擇目的地…</option>
+              <option>日本</option>
+              <option>歐洲</option>
+              <option>東南亞</option>
+              <option>美洲</option>
+              <option>大洋洲</option>
+            </select>
+          </div>
+          <div class="col-6 col-md-3">
+            <label class="form-label fw-semibold small text-muted"><i class="bi bi-calendar-event me-1"></i>出發日期</label>
+            <input type="date" class="form-control">
+          </div>
+          <div class="col-6 col-md-2">
+            <label class="form-label fw-semibold small text-muted"><i class="bi bi-people me-1"></i>旅客人數</label>
+            <div class="input-group">
+              <button class="btn btn-outline-secondary" type="button" onclick="changeCount(-1)">−</button>
+              <input type="number" class="form-control text-center" id="guestCount" value="2" min="1" max="20">
+              <button class="btn btn-outline-secondary" type="button" onclick="changeCount(1)">＋</button>
+            </div>
+          </div>
+          <div class="col-12 col-md-2">
+            <label class="form-label fw-semibold small text-muted"><i class="bi bi-suitcase2 me-1"></i>行程天數</label>
+            <select class="form-select">
+              <option>不限</option>
+              <option>3 天</option>
+              <option>5 天</option>
+              <option>7 天</option>
+              <option>10 天以上</option>
+            </select>
+          </div>
+          <div class="col-12 col-md-2">
+            <a href="destinations.html" class="btn btn-primary w-100 py-2 fw-bold">
+              <i class="bi bi-search me-1"></i>搜尋行程
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================================
+     ALERT — 公告列
+=============================================== -->
+<section class="mt-4">
+  <div class="container">
+    <div class="alert alert-warning alert-dismissible fade show d-flex align-items-center" role="alert">
+      <i class="bi bi-megaphone-fill flex-shrink-0 me-2"></i>
+      <div>
+        <strong>年終限定！</strong>日本、歐洲精選行程最高折扣 <strong>35%</strong>，優惠至 2026/12/31 止。
+        <a href="packages.html#deals" class="alert-link ms-2">立即搶購 →</a>
+      </div>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================================
+     HOT DESTINATIONS — 熱門目的地
+=============================================== -->
+<section class="py-5 mt-2" id="destinations">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold section-title">熱門目的地</h2>
+      <p class="text-muted mt-3">精選全球最受歡迎的旅遊勝地，為您的假期增添無限可能</p>
+    </div>
+
+    <!-- Button Group — Filter -->
+    <div class="d-flex justify-content-center mb-4 flex-wrap gap-2">
+      <div class="btn-group" role="group" aria-label="目的地分類">
+        <input type="radio" class="btn-check" name="destFilter" id="filterAll" checked>
+        <label class="btn btn-outline-primary" for="filterAll">全部</label>
+
+        <input type="radio" class="btn-check" name="destFilter" id="filterAsia">
+        <label class="btn btn-outline-primary" for="filterAsia">亞洲</label>
+
+        <input type="radio" class="btn-check" name="destFilter" id="filterEurope">
+        <label class="btn btn-outline-primary" for="filterEurope">歐洲</label>
+
+        <input type="radio" class="btn-check" name="destFilter" id="filterBeach">
+        <label class="btn btn-outline-primary" for="filterBeach">海島</label>
+      </div>
+    </div>
+
+    <!-- Cards -->
+    <div class="row g-4">
+      <!-- Card 1 -->
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card dest-card border-0 shadow-sm h-100">
+          <div class="overflow-hidden position-relative">
+            <img src="https://picsum.photos/id/1080/600/400" class="card-img-top" alt="日本東京">
+            <span class="badge bg-danger position-absolute top-0 end-0 m-2">熱賣</span>
+          </div>
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start">
+              <h5 class="card-title mb-1">日本・東京</h5>
+              <span class="badge bg-warning text-dark">亞洲</span>
+            </div>
+            <p class="text-muted small mb-2"><i class="bi bi-clock me-1"></i>5 天 4 夜</p>
+            <div class="mb-2">
+              <i class="bi bi-star-fill text-warning"></i><i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i><i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-half text-warning"></i>
+              <small class="text-muted ms-1">(4.5)</small>
+            </div>
+            <p class="card-text small text-muted">探索澀谷、淺草、新宿，體驗日本文化的精髓。</p>
+          </div>
+          <div class="card-footer bg-transparent d-flex justify-content-between align-items-center">
+            <div>
+              <span class="text-muted small text-decoration-line-through">NT$39,900</span>
+              <span class="fs-5 fw-bold text-primary ms-1">NT$32,800</span>
+            </div>
+            <div class="d-flex gap-1">
+              <button class="btn btn-outline-danger btn-sm" onclick="showWishlistToast()"
+                      data-bs-toggle="tooltip" title="加入願望清單">
+                <i class="bi bi-heart"></i>
+              </button>
+              <a href="packages.html" class="btn btn-primary btn-sm">查看</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card dest-card border-0 shadow-sm h-100">
+          <div class="overflow-hidden position-relative">
+            <img src="https://picsum.photos/id/1067/600/400" class="card-img-top" alt="法國巴黎">
+            <span class="badge bg-primary position-absolute top-0 end-0 m-2">人氣</span>
+          </div>
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start">
+              <h5 class="card-title mb-1">法國・巴黎</h5>
+              <span class="badge bg-info text-white">歐洲</span>
+            </div>
+            <p class="text-muted small mb-2"><i class="bi bi-clock me-1"></i>7 天 6 夜</p>
+            <div class="mb-2">
+              <i class="bi bi-star-fill text-warning"></i><i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i><i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <small class="text-muted ms-1">(5.0)</small>
+            </div>
+            <p class="card-text small text-muted">艾菲爾鐵塔、羅浮宮、凡爾賽宮，浪漫之都等您。</p>
+          </div>
+          <div class="card-footer bg-transparent d-flex justify-content-between align-items-center">
+            <div>
+              <span class="fs-5 fw-bold text-primary">NT$58,800</span>
+            </div>
+            <div class="d-flex gap-1">
+              <button class="btn btn-outline-danger btn-sm" onclick="showWishlistToast()"
+                      data-bs-toggle="tooltip" title="加入願望清單">
+                <i class="bi bi-heart"></i>
+              </button>
+              <a href="packages.html" class="btn btn-primary btn-sm">查看</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card dest-card border-0 shadow-sm h-100">
+          <div class="overflow-hidden position-relative">
+            <img src="https://picsum.photos/id/1039/600/400" class="card-img-top" alt="馬爾地夫">
+            <span class="badge bg-success position-absolute top-0 end-0 m-2">新上架</span>
+          </div>
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start">
+              <h5 class="card-title mb-1">馬爾地夫</h5>
+              <span class="badge bg-success">海島</span>
+            </div>
+            <p class="text-muted small mb-2"><i class="bi bi-clock me-1"></i>6 天 5 夜</p>
+            <div class="mb-2">
+              <i class="bi bi-star-fill text-warning"></i><i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i><i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star text-warning"></i>
+              <small class="text-muted ms-1">(4.2)</small>
+            </div>
+            <p class="card-text small text-muted">水上屋、珊瑚礁潛水，享受世界最美麗的海島假期。</p>
+          </div>
+          <div class="card-footer bg-transparent d-flex justify-content-between align-items-center">
+            <div>
+              <span class="text-muted small text-decoration-line-through">NT$68,000</span>
+              <span class="fs-5 fw-bold text-primary ms-1">NT$55,500</span>
+            </div>
+            <div class="d-flex gap-1">
+              <button class="btn btn-outline-danger btn-sm" onclick="showWishlistToast()"
+                      data-bs-toggle="tooltip" title="加入願望清單">
+                <i class="bi bi-heart"></i>
+              </button>
+              <a href="packages.html" class="btn btn-primary btn-sm">查看</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Card 4 — Overlay Card -->
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card dest-card border-0 shadow-sm text-white" style="min-height:350px">
+          <div class="overflow-hidden h-100 position-relative" style="min-height:350px">
+            <img src="https://picsum.photos/id/1023/600/800" class="d-block w-100 h-100 object-fit-cover" alt="紐西蘭">
+            <div class="card-img-overlay d-flex flex-column justify-content-end"
+                 style="background:linear-gradient(to top,rgba(0,0,0,.75) 0%,transparent 60%)">
+              <span class="badge bg-warning text-dark mb-2 align-self-start">限時優惠</span>
+              <h5 class="card-title">紐西蘭・南北島</h5>
+              <p class="card-text small"><i class="bi bi-clock me-1"></i>10 天 9 夜</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="fw-bold fs-5">NT$79,800</span>
+                <div class="d-flex gap-1">
+                  <button class="btn btn-outline-light btn-sm" onclick="showWishlistToast()">
+                    <i class="bi bi-heart"></i>
+                  </button>
+                  <a href="packages.html" class="btn btn-warning btn-sm text-dark fw-bold">查看</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Placeholder Skeleton（示範用途） -->
+    <div class="row g-4 mt-1" id="skeletonRow" aria-hidden="true">
+      <div class="col-12">
+        <p class="text-center text-muted small">
+          <i class="bi bi-info-circle me-1"></i>
+          以下為 <strong>Placeholder Skeleton</strong> 示範（模擬資料載入中狀態）：
+        </p>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card border-0 shadow-sm">
+          <span class="placeholder-wave d-block" style="height:220px;background:#dee2e6;border-radius:.375rem .375rem 0 0"></span>
+          <div class="card-body">
+            <h5 class="placeholder-wave"><span class="placeholder col-8 rounded"></span></h5>
+            <p class="placeholder-wave mb-2">
+              <span class="placeholder col-7 rounded"></span>
+              <span class="placeholder col-5 rounded ms-1"></span>
+            </p>
+            <a class="btn btn-primary disabled placeholder col-5 rounded" aria-disabled="true"></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-5">
+      <a href="destinations.html" class="btn btn-outline-primary btn-lg px-5">
+        <i class="bi bi-arrow-right-circle me-2"></i>瀏覽所有目的地
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================================
+     WHY US
+=============================================== -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold section-title">為什麼選擇旅遊王國</h2>
+    </div>
+    <div class="row g-4 text-center">
+      <div class="col-6 col-md-3">
+        <div class="why-icon bg-primary bg-opacity-10 text-primary">
+          <i class="bi bi-shield-check"></i>
+        </div>
+        <h5 class="fw-bold">安全有保障</h5>
+        <p class="text-muted small">全程旅遊保險，24小時緊急支援，讓您安心出遊</p>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="why-icon bg-warning bg-opacity-10 text-warning">
+          <i class="bi bi-award"></i>
+        </div>
+        <h5 class="fw-bold">品質保證</h5>
+        <p class="text-muted small">嚴選五星飯店，專業領隊陪同，確保旅遊品質</p>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="why-icon bg-success bg-opacity-10 text-success">
+          <i class="bi bi-currency-dollar"></i>
+        </div>
+        <h5 class="fw-bold">最優惠價格</h5>
+        <p class="text-muted small">直接與當地供應商合作，省去中間費用，物超所值</p>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="why-icon bg-info bg-opacity-10 text-info">
+          <i class="bi bi-headset"></i>
+        </div>
+        <h5 class="fw-bold">全天候客服</h5>
+        <p class="text-muted small">365天 24小時中文客服，出發前後全程支援</p>
+      </div>
+    </div>
+
+    <!-- Display Stats -->
+    <div class="row g-4 mt-3 text-center">
+      <div class="col-6 col-md-3">
+        <p class="display-5 fw-bold text-primary mb-0">15+</p>
+        <small class="text-muted">年豐富經驗</small>
+      </div>
+      <div class="col-6 col-md-3">
+        <p class="display-5 fw-bold text-primary mb-0">120K+</p>
+        <small class="text-muted">滿意旅客</small>
+      </div>
+      <div class="col-6 col-md-3">
+        <p class="display-5 fw-bold text-primary mb-0">80+</p>
+        <small class="text-muted">旅遊目的地</small>
+      </div>
+      <div class="col-6 col-md-3">
+        <p class="display-5 fw-bold text-primary mb-0">4.9★</p>
+        <small class="text-muted">平均顧客評分</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================================
+     FEATURED PACKAGES — 推薦行程（水平 Card）
+=============================================== -->
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold section-title">本月推薦行程</h2>
+      <p class="text-muted mt-3">精心規劃的行程，讓每一次旅行都成為難忘回憶</p>
+    </div>
+
+    <div class="row g-4">
+      <!-- Horizontal Card 1 -->
+      <div class="col-12">
+        <div class="card pkg-card border-0 shadow-sm">
+          <div class="row g-0">
+            <div class="col-md-4">
+              <img src="https://picsum.photos/id/1082/600/400" class="img-fluid rounded-start h-100 object-fit-cover" alt="北海道">
+            </div>
+            <div class="col-md-8">
+              <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                  <div>
+                    <span class="badge bg-danger me-1">限時搶購</span>
+                    <span class="badge bg-secondary">亞洲</span>
+                  </div>
+                  <span class="text-muted small"><i class="bi bi-clock me-1"></i>5 天 4 夜</span>
+                </div>
+                <h4 class="card-title mt-2 fw-bold">日本北海道雪祭特別行程</h4>
+                <p class="card-text text-muted">體驗札幌雪祭的壯觀冰雕，享受函館夜景與洞爺湖溫泉，品嚐新鮮海鮮與北海道和牛。</p>
+                <div class="mb-3">
+                  <div class="d-flex justify-content-between small mb-1">
+                    <span class="text-muted">剩餘名額</span>
+                    <span class="fw-semibold text-danger">僅剩 6 位</span>
+                  </div>
+                  <div class="progress" style="height:8px">
+                    <div class="progress-bar bg-danger" role="progressbar" style="width:70%" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
+                  </div>
+                </div>
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                  <div>
+                    <span class="text-muted small text-decoration-line-through">NT$42,800</span>
+                    <span class="fs-4 fw-bold text-primary ms-2">NT$36,500</span>
+                    <span class="text-muted small">/ 人起</span>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#packageModal">
+                      <i class="bi bi-info-circle me-1"></i>行程詳情
+                    </button>
+                    <a href="booking.html" class="btn btn-primary fw-bold">
+                      <i class="bi bi-calendar-check me-1"></i>立即訂購
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Horizontal Card 2 (image right) -->
+      <div class="col-12">
+        <div class="card pkg-card border-0 shadow-sm">
+          <div class="row g-0">
+            <div class="col-md-4 order-md-last">
+              <img src="https://picsum.photos/id/1043/600/400" class="img-fluid rounded-end h-100 object-fit-cover" alt="瑞士">
+            </div>
+            <div class="col-md-8">
+              <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                  <div>
+                    <span class="badge bg-info text-white me-1">人氣首選</span>
+                    <span class="badge bg-secondary">歐洲</span>
+                  </div>
+                  <span class="text-muted small"><i class="bi bi-clock me-1"></i>8 天 7 夜</span>
+                </div>
+                <h4 class="card-title mt-2 fw-bold">瑞士＋義大利雙國豪華遊</h4>
+                <p class="card-text text-muted">徜徉於阿爾卑斯山的壯麗景色，遊覽米蘭、威尼斯、佛羅倫斯，感受藝術與自然的完美融合。</p>
+                <div class="mb-3">
+                  <div class="d-flex justify-content-between small mb-1">
+                    <span class="text-muted">剩餘名額</span>
+                    <span class="fw-semibold text-warning">剩餘 15 位</span>
+                  </div>
+                  <div class="progress" style="height:8px">
+                    <div class="progress-bar bg-warning" role="progressbar" style="width:40%" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"></div>
+                  </div>
+                </div>
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                  <div>
+                    <span class="fs-4 fw-bold text-primary">NT$85,000</span>
+                    <span class="text-muted small">/ 人起</span>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#packageModal">
+                      <i class="bi bi-info-circle me-1"></i>行程詳情
+                    </button>
+                    <a href="booking.html" class="btn btn-primary fw-bold">
+                      <i class="bi bi-calendar-check me-1"></i>立即訂購
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================================
+     MODAL — 行程詳情（含 Tabs + Accordion）
+=============================================== -->
+<div class="modal fade" id="packageModal" tabindex="-1" aria-labelledby="packageModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title" id="packageModalLabel">
+          <i class="bi bi-map me-2"></i>行程詳情 — 日本北海道雪祭特別行程
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-4">
+          <div class="col-md-4">
+            <img src="https://picsum.photos/id/1082/600/400" class="img-fluid rounded mb-3" alt="北海道">
+            <!-- List Group -->
+            <div class="list-group list-group-flush border rounded">
+              <div class="list-group-item d-flex justify-content-between">
+                <span><i class="bi bi-airplane me-2 text-primary"></i>出發地</span>
+                <span class="fw-semibold">台北桃園</span>
+              </div>
+              <div class="list-group-item d-flex justify-content-between">
+                <span><i class="bi bi-calendar-event me-2 text-primary"></i>出發日期</span>
+                <span class="fw-semibold">2027/01/15</span>
+              </div>
+              <div class="list-group-item d-flex justify-content-between">
+                <span><i class="bi bi-people me-2 text-primary"></i>最少成團</span>
+                <span class="fw-semibold">15 人</span>
+              </div>
+              <div class="list-group-item d-flex justify-content-between">
+                <span><i class="bi bi-star me-2 text-primary"></i>評分</span>
+                <span class="fw-semibold text-warning">★★★★½</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-8">
+            <!-- Tabs -->
+            <ul class="nav nav-tabs" id="modalTabs" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#itinerary" type="button" role="tab">行程規劃</button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#include" type="button" role="tab">費用說明</button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#note" type="button" role="tab">注意事項</button>
+              </li>
+            </ul>
+            <div class="tab-content border border-top-0 p-3 rounded-bottom">
+              <!-- Accordion inside Tab -->
+              <div class="tab-pane fade show active" id="itinerary" role="tabpanel">
+                <div class="accordion accordion-flush" id="itineraryAccordion">
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#day1">
+                        <span class="badge bg-primary me-2">Day 1</span>台北→札幌・抵達休息
+                      </button>
+                    </h2>
+                    <div id="day1" class="accordion-collapse collapse show" data-bs-parent="#itineraryAccordion">
+                      <div class="accordion-body text-muted">搭乘直飛班機前往札幌，抵達後入住五星飯店，享用豐盛的北海道海鮮晚餐。</div>
+                    </div>
+                  </div>
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#day2">
+                        <span class="badge bg-primary me-2">Day 2</span>札幌雪祭・冰雕廣場
+                      </button>
+                    </h2>
+                    <div id="day2" class="accordion-collapse collapse" data-bs-parent="#itineraryAccordion">
+                      <div class="accordion-body text-muted">參觀大通公園雪祭，欣賞壯觀的大型冰雪雕刻，下午前往薄野戶外雪雕展。</div>
+                    </div>
+                  </div>
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#day3">
+                        <span class="badge bg-primary me-2">Day 3</span>函館・夜景與海鮮市場
+                      </button>
+                    </h2>
+                    <div id="day3" class="accordion-collapse collapse" data-bs-parent="#itineraryAccordion">
+                      <div class="accordion-body text-muted">前往函館朝市品嚐海鮮丼，下午登上函館山欣賞世界三大夜景。</div>
+                    </div>
+                  </div>
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#day4">
+                        <span class="badge bg-primary me-2">Day 4</span>洞爺湖溫泉・自由活動
+                      </button>
+                    </h2>
+                    <div id="day4" class="accordion-collapse collapse" data-bs-parent="#itineraryAccordion">
+                      <div class="accordion-body text-muted">入住洞爺湖畔溫泉旅館，泡湯、享用懷石料理，下午可自由選擇滑雪活動。</div>
+                    </div>
+                  </div>
+                  <div class="accordion-item">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#day5">
+                        <span class="badge bg-primary me-2">Day 5</span>返回台北
+                      </button>
+                    </h2>
+                    <div id="day5" class="accordion-collapse collapse" data-bs-parent="#itineraryAccordion">
+                      <div class="accordion-body text-muted">前往機場，搭機返回台北，帶著滿滿的北海道美好回憶歸來。</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tab-pane fade" id="include" role="tabpanel">
+                <div class="row mt-2">
+                  <div class="col-md-6">
+                    <h6 class="fw-bold text-success"><i class="bi bi-check-circle me-2"></i>費用包含</h6>
+                    <ul class="list-unstyled small text-muted">
+                      <li class="mb-1">✅ 來回機票（含稅）</li>
+                      <li class="mb-1">✅ 4晚五星級飯店</li>
+                      <li class="mb-1">✅ 全程早餐 + 2次晚餐</li>
+                      <li class="mb-1">✅ 專業中文導遊</li>
+                      <li class="mb-1">✅ 全程旅遊保險</li>
+                      <li class="mb-1">✅ 景點門票</li>
+                    </ul>
+                  </div>
+                  <div class="col-md-6">
+                    <h6 class="fw-bold text-danger"><i class="bi bi-x-circle me-2"></i>費用不包含</h6>
+                    <ul class="list-unstyled small text-muted">
+                      <li class="mb-1">❌ 個人消費</li>
+                      <li class="mb-1">❌ 滑雪活動費用</li>
+                      <li class="mb-1">❌ 超重行李費</li>
+                      <li class="mb-1">❌ 小費</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tab-pane fade" id="note" role="tabpanel">
+                <div class="alert alert-info d-flex align-items-start mt-2">
+                  <i class="bi bi-info-circle-fill me-2 mt-1 flex-shrink-0"></i>
+                  <div class="small">北海道冬季氣溫約 -10°C 至 -5°C，請攜帶足夠禦寒衣物，建議穿著防水雪靴。</div>
+                </div>
+                <ul class="small text-muted">
+                  <li class="mb-1">訂位後 3 日內完成付款，逾期視同取消</li>
+                  <li class="mb-1">出發前 30 天取消：退還 50% 費用</li>
+                  <li class="mb-1">出發前 15 天取消：退還 20% 費用</li>
+                  <li class="mb-1">出發前 7 天取消：不退款</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <span class="text-muted small me-auto">剩餘名額：<strong class="text-danger">6 位</strong></span>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">關閉</button>
+        <a href="booking.html" class="btn btn-primary fw-bold">
+          <i class="bi bi-calendar-check me-1"></i>立即訂購
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==============================================
+     VIDEO SECTION — Ratio 16x9
+=============================================== -->
+<section class="py-5 bg-dark text-white" id="video-section">
+  <div class="container">
+    <div class="text-center mb-4">
+      <h2 class="fw-bold">感受旅遊的魔力</h2>
+      <p class="text-muted">讓影片帶您提前體驗夢想中的旅程</p>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="ratio ratio-16x9 shadow-lg rounded overflow-hidden">
+          <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+                  title="旅遊王國精彩旅程" allowfullscreen></iframe>
+        </div>
+        <p class="text-center text-muted small mt-2">▲ 旅遊王國 2026 年度精彩行程回顧</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================================
+     TESTIMONIALS — 客戶評價（Carousel）
+=============================================== -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold section-title">旅客真實心聲</h2>
+    </div>
+    <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <div class="row justify-content-center">
+            <div class="col-md-8">
+              <div class="card testimonial-card border-0 shadow-sm p-4">
+                <div class="d-flex align-items-center mb-3">
+                  <img src="https://picsum.photos/id/1005/80/80" class="rounded-circle me-3" width="60" height="60" alt="旅客">
+                  <div>
+                    <h6 class="mb-0 fw-bold">陳小姐</h6>
+                    <small class="text-muted">日本北海道行程</small>
+                    <div class="text-warning small">★★★★★</div>
+                  </div>
+                </div>
+                <blockquote class="blockquote mb-0">
+                  <p class="text-muted fst-italic">「這趟北海道之旅讓我大開眼界！導遊非常專業且貼心，行程安排得非常充實，每一個景點都讓人印象深刻。強力推薦給想要體驗日本冬季之美的朋友！」</p>
+                </blockquote>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="row justify-content-center">
+            <div class="col-md-8">
+              <div class="card testimonial-card border-0 shadow-sm p-4">
+                <div class="d-flex align-items-center mb-3">
+                  <img src="https://picsum.photos/id/1012/80/80" class="rounded-circle me-3" width="60" height="60" alt="旅客">
+                  <div>
+                    <h6 class="mb-0 fw-bold">林先生</h6>
+                    <small class="text-muted">歐洲雙國行程</small>
+                    <div class="text-warning small">★★★★★</div>
+                  </div>
+                </div>
+                <blockquote class="blockquote mb-0">
+                  <p class="text-muted fst-italic">「第一次去歐洲就選擇了旅遊王國，完全沒有失望！飯店超棒、美食無敵，最重要的是全程都有專業導遊陪同，讓我們安全又開心。已經在計劃第二次行程了！」</p>
+                </blockquote>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="row justify-content-center">
+            <div class="col-md-8">
+              <div class="card testimonial-card border-0 shadow-sm p-4">
+                <div class="d-flex align-items-center mb-3">
+                  <img src="https://picsum.photos/id/1027/80/80" class="rounded-circle me-3" width="60" height="60" alt="旅客">
+                  <div>
+                    <h6 class="mb-0 fw-bold">王家夫婦</h6>
+                    <small class="text-muted">馬爾地夫蜜月行程</small>
+                    <div class="text-warning small">★★★★★</div>
+                  </div>
+                </div>
+                <blockquote class="blockquote mb-0">
+                  <p class="text-muted fst-italic">「蜜月旅行選擇了馬爾地夫，真的是人生中最美好的回憶！水上屋的日出、珊瑚礁的海底世界，一切都太夢幻了。旅遊王國的服務讓我們賓至如歸！」</p>
+                </blockquote>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon bg-secondary rounded-circle p-3" aria-hidden="true"></span>
+        <span class="visually-hidden">上一則</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon bg-secondary rounded-circle p-3" aria-hidden="true"></span>
+        <span class="visually-hidden">下一則</span>
+      </button>
+      <div class="carousel-indicators position-static mt-3">
+        <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="0" class="active bg-primary" aria-current="true" aria-label="1"></button>
+        <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="1" class="bg-primary" aria-label="2"></button>
+        <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="2" class="bg-primary" aria-label="3"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================================
+     NEWSLETTER — Floating Label + Spinner
+=============================================== -->
+<section class="py-5" style="background:linear-gradient(135deg,#0077b6 0%,#023e8a 100%)">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-md-6 text-white">
+        <h3 class="fw-bold mb-2"><i class="bi bi-envelope-paper me-2"></i>訂閱旅遊情報</h3>
+        <p class="mb-0 opacity-75">第一手獲得限時優惠、新行程發布通知，以及專屬會員折扣碼！</p>
+      </div>
+      <div class="col-md-6">
+        <form class="d-flex gap-2" onsubmit="handleNewsletterSubmit(event)">
+          <div class="form-floating flex-grow-1">
+            <input type="email" class="form-control" id="newsletterEmail" placeholder="name@example.com" required>
+            <label for="newsletterEmail">您的 Email 信箱</label>
+          </div>
+          <button class="btn btn-warning fw-bold px-4" type="submit" id="subscribeBtn">
+            <i class="bi bi-send me-1"></i>訂閱
+          </button>
+        </form>
+        <p class="text-white-50 small mt-2 mb-0">我們尊重您的隱私，絕不濫發垃圾郵件。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================================
+     FOOTER
+=============================================== -->
+<footer class="bg-dark text-white pt-5 pb-3">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-12 col-md-4">
+        <h5 class="fw-bold mb-3">
+          <i class="bi bi-globe-americas me-1 text-warning"></i>旅遊王國
+        </h5>
+        <p class="text-muted small">專業旅遊服務超過 15 年，致力提供最優質、最安全、最難忘的旅遊體驗。</p>
+        <div class="d-flex gap-2 mt-3">
+          <a href="#" class="social-icon text-muted"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="social-icon text-muted"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-icon text-muted"><i class="bi bi-line"></i></a>
+          <a href="#" class="social-icon text-muted"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-md-2">
+        <h6 class="fw-semibold mb-3 text-white-50 text-uppercase small">探索</h6>
+        <ul class="list-unstyled small">
+          <li class="mb-2"><a href="destinations.html">熱門目的地</a></li>
+          <li class="mb-2"><a href="packages.html">旅遊套裝</a></li>
+          <li class="mb-2"><a href="packages.html#deals">限時優惠</a></li>
+          <li class="mb-2"><a href="booking.html">線上訂購</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-md-2">
+        <h6 class="fw-semibold mb-3 text-white-50 text-uppercase small">關於</h6>
+        <ul class="list-unstyled small">
+          <li class="mb-2"><a href="about.html">關於我們</a></li>
+          <li class="mb-2"><a href="contact.html">聯絡我們</a></li>
+          <li class="mb-2"><a href="#">加入我們</a></li>
+          <li class="mb-2"><a href="#">媒體報導</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-md-2">
+        <h6 class="fw-semibold mb-3 text-white-50 text-uppercase small">支援</h6>
+        <ul class="list-unstyled small">
+          <li class="mb-2"><a href="#">常見問題</a></li>
+          <li class="mb-2"><a href="#">取消政策</a></li>
+          <li class="mb-2"><a href="#">保險說明</a></li>
+          <li class="mb-2"><a href="#">旅遊須知</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-md-2">
+        <h6 class="fw-semibold mb-3 text-white-50 text-uppercase small">聯絡</h6>
+        <ul class="list-unstyled small text-muted">
+          <li class="mb-2"><i class="bi bi-telephone me-2"></i>02-1234-5678</li>
+          <li class="mb-2"><i class="bi bi-clock me-2"></i>週一～六 9:00-18:00</li>
+          <li class="mb-2"><i class="bi bi-geo-alt me-2"></i>台北市中山區旅遊路 1 號</li>
+        </ul>
+      </div>
+    </div>
+    <hr class="border-secondary mt-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+      <small class="text-muted">© 2026 旅遊王國 TravelKingdom. 版權所有</small>
+      <div class="d-flex gap-3">
+        <a href="#" class="text-muted small">隱私政策</a>
+        <a href="#" class="text-muted small">服務條款</a>
+        <a href="#" class="text-muted small">Cookie 設定</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to Top -->
+<button id="backToTop" class="btn btn-primary rounded-circle shadow"
+        onclick="window.scrollTo({top:0,behavior:'smooth'})"
+        data-bs-toggle="tooltip" data-bs-placement="left" title="回到頂部">
+  <i class="bi bi-arrow-up"></i>
+</button>
+
+<!-- Page Loader Spinner -->
+<div id="pageLoader" class="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-white" style="z-index:9999">
+  <div class="text-center">
+    <div class="spinner-grow text-primary" role="status" style="width:3rem;height:3rem">
+      <span class="visually-hidden">載入中…</span>
+    </div>
+    <p class="mt-3 text-muted">旅遊王國 載入中…</p>
+  </div>
+</div>
+
+<!-- Bootstrap 5.3 JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // Page Loader
+  window.addEventListener('load', () => {
+    const loader = document.getElementById('pageLoader');
+    loader.style.transition = 'opacity .5s';
+    loader.style.opacity = '0';
+    setTimeout(() => loader.remove(), 500);
+  });
+
+  // Init Tooltips
+  document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => new bootstrap.Tooltip(el));
+
+  // Toast
+  function showWishlistToast() {
+    new bootstrap.Toast(document.getElementById('wishlistToast')).show();
+  }
+
+  // Stepper
+  function changeCount(delta) {
+    const input = document.getElementById('guestCount');
+    const val = parseInt(input.value) + delta;
+    if (val >= 1 && val <= 20) input.value = val;
+  }
+
+  // Newsletter Submit
+  function handleNewsletterSubmit(e) {
+    e.preventDefault();
+    const btn = document.getElementById('subscribeBtn');
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>訂閱中…';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.innerHTML = '<i class="bi bi-check-circle me-1"></i>已訂閱！';
+      btn.classList.replace('btn-warning', 'btn-success');
+    }, 1500);
+  }
+
+  // Back to Top
+  window.addEventListener('scroll', () => {
+    document.getElementById('backToTop').style.display = window.scrollY > 400 ? 'flex' : 'none';
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>關於我們 — 旅遊王國 TravelKingdom</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <style>
+    /* ---- Jumbotron ---- */
+    .jumbotron-hero {
+      background: linear-gradient(135deg, #0f3460 0%, #0077b6 60%, #48cae4 100%);
+      min-height: 480px;
+    }
+
+    /* ---- Section Title ---- */
+    .section-title::after {
+      content: ''; display: block;
+      width: 60px; height: 4px;
+      background: var(--bs-warning);
+      margin: 12px auto 0; border-radius: 2px;
+    }
+
+    /* ---- Timeline ---- */
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: ''; position: absolute; left: 10px; top: 0; bottom: 0;
+      width: 2px; background: #dee2e6;
+    }
+    .timeline-item { position: relative; padding-bottom: 2rem; }
+    .timeline-dot {
+      position: absolute; left: -2rem; top: 4px;
+      width: 20px; height: 20px; border-radius: 50%;
+      background: #0077b6; border: 3px solid #fff;
+      box-shadow: 0 0 0 2px #0077b6;
+    }
+
+    /* ---- Team Card ---- */
+    .team-card img { width: 110px; height: 110px; object-fit: cover; }
+    .team-card { transition: box-shadow .3s, transform .3s; }
+    .team-card:hover { box-shadow: 0 8px 28px rgba(0,119,182,.2) !important; transform: translateY(-4px); }
+
+    /* ---- Award badge ---- */
+    .award-badge {
+      border: 2px solid #ffc107;
+      border-radius: .5rem;
+      padding: 1rem;
+      transition: background .2s;
+    }
+    .award-badge:hover { background: #fff8e1; }
+
+    footer a { color: #adb5bd; text-decoration: none; }
+    footer a:hover { color: #fff; }
+    .social-icon {
+      width: 36px; height: 36px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid #495057; transition: background .2s;
+    }
+    .social-icon:hover { background: #0077b6 !important; border-color: #0077b6; color: #fff !important; }
+    #backToTop {
+      position: fixed; bottom: 30px; right: 30px; z-index: 999;
+      display: none; width: 44px; height: 44px; padding: 0;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ==============================================
+     NAVBAR（共用）
+=============================================== -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold fs-4" href="index.html">
+      <i class="bi bi-globe-americas me-1 text-warning"></i>旅遊<span class="text-warning">王國</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-house-door me-1"></i>首頁</a></li>
+        <li class="nav-item"><a class="nav-link" href="destinations.html"><i class="bi bi-map me-1"></i>目的地</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            <i class="bi bi-suitcase2 me-1"></i>旅遊套裝
+          </a>
+          <ul class="dropdown-menu dropdown-menu-dark">
+            <li><a class="dropdown-item" href="packages.html#beach"><i class="bi bi-umbrella me-2"></i>海島度假</a></li>
+            <li><a class="dropdown-item" href="packages.html#culture"><i class="bi bi-bank me-2"></i>文化深度遊</a></li>
+            <li><a class="dropdown-item" href="packages.html#adventure"><i class="bi bi-mountains me-2"></i>冒險探索</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-warning" href="packages.html#deals"><i class="bi bi-lightning-charge me-2"></i>限時優惠</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a class="nav-link active" aria-current="page" href="about.html"><i class="bi bi-people me-1"></i>關於我們</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html"><i class="bi bi-envelope me-1"></i>聯絡我們</a></li>
+      </ul>
+      <div class="d-flex gap-2 align-items-center">
+        <div class="d-none d-lg-block">
+          <div class="input-group input-group-sm">
+            <input type="text" class="form-control" placeholder="搜尋目的地…">
+            <button class="btn btn-warning" type="button"><i class="bi bi-search"></i></button>
+          </div>
+        </div>
+        <a href="booking.html" class="btn btn-warning btn-sm fw-semibold">
+          <i class="bi bi-calendar-check me-1"></i>立即訂購
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ==============================================
+     JUMBOTRON — 品牌大標題
+=============================================== -->
+<section class="jumbotron-hero d-flex align-items-center text-white">
+  <div class="container py-5">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-4">
+        <li class="breadcrumb-item"><a href="index.html" class="text-warning text-decoration-none">首頁</a></li>
+        <li class="breadcrumb-item active text-white-50" aria-current="page">關於我們</li>
+      </ol>
+    </nav>
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <!-- Display Headings -->
+        <h1 class="display-3 fw-bold mb-3">
+          讓每一次旅行<br>都成為<span class="text-warning">傳奇</span>
+        </h1>
+        <p class="lead mb-4 opacity-75">
+          旅遊王國成立於 2011 年，15 年來我們陪伴超過 12 萬位旅客走遍 80 個國家，
+          用專業與熱情打造每一段難忘的旅程。
+        </p>
+        <!-- Stack — 水平標籤列 -->
+        <div class="hstack gap-2 flex-wrap">
+          <span class="badge bg-warning text-dark px-3 py-2 fs-6">
+            <i class="bi bi-award me-1"></i>品質認證
+          </span>
+          <span class="badge bg-light text-dark px-3 py-2 fs-6">
+            <i class="bi bi-shield-check me-1"></i>政府合法立案
+          </span>
+          <span class="badge bg-light text-dark px-3 py-2 fs-6">
+            <i class="bi bi-star-fill text-warning me-1"></i>旅遊金質獎
+          </span>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <!-- Figure — 品牌圖片 -->
+        <figure class="figure text-center">
+          <img src="https://picsum.photos/id/1067/700/450"
+               class="figure-img img-fluid rounded-4 shadow-lg" alt="旅遊王國辦公室">
+          <figcaption class="figure-caption text-white-50 mt-2">
+            <i class="bi bi-geo-alt me-1"></i>旅遊王國台北總部
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================================
+     STATS — Display Headings 數字統計
+=============================================== -->
+<section class="py-5 bg-primary text-white">
+  <div class="container">
+    <div class="row g-4 text-center">
+      <div class="col-6 col-md-3">
+        <p class="display-4 fw-bold mb-0">15+</p>
+        <small class="opacity-75">年豐富旅遊經驗</small>
+      </div>
+      <div class="col-6 col-md-3">
+        <p class="display-4 fw-bold mb-0">120K+</p>
+        <small class="opacity-75">累計服務旅客</small>
+      </div>
+      <div class="col-6 col-md-3">
+        <p class="display-4 fw-bold mb-0">80+</p>
+        <small class="opacity-75">覆蓋旅遊目的地</small>
+      </div>
+      <div class="col-6 col-md-3">
+        <p class="display-4 fw-bold mb-0">4.9★</p>
+        <small class="opacity-75">Google 平均評分</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================================
+     BRAND STORY — 品牌故事 + List Group
+=============================================== -->
+<section class="py-5">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6">
+        <h2 class="fw-bold mb-1 section-title text-start" style="--bs-secondary-color:transparent">
+          我們的故事
+        </h2>
+        <p class="text-muted mt-4 mb-3">
+          旅遊王國創立於 2011 年，由一群對旅遊充滿熱情的年輕人共同創辦。
+          創業初期，我們以小而美的精品旅行社形象出發，
+          堅信每一次旅行都應該是量身打造的獨特體驗。
+        </p>
+        <p class="text-muted mb-4">
+          15 年間，我們從 3 人小團隊成長為擁有 150 名專業員工的旅遊集團，
+          服務範圍從亞洲擴展至全球 80 個國家，
+          但我們始終堅持「以旅客為本」的核心理念不曾改變。
+        </p>
+
+        <!-- Blockquote -->
+        <blockquote class="blockquote border-start border-4 border-warning ps-4 mb-4">
+          <p class="fst-italic text-secondary mb-1">
+            「旅行不只是去一個地方，而是成為不一樣的自己。我們存在的意義，
+            就是讓每個人都能安心地走出去、看見世界。」
+          </p>
+          <footer class="blockquote-footer">
+            張凱富，<cite title="旅遊王國">旅遊王國創辦人暨執行長</cite>
+          </footer>
+        </blockquote>
+
+        <!-- List Group — 公司特色 -->
+        <ul class="list-group list-group-flush border rounded">
+          <li class="list-group-item d-flex align-items-center gap-3">
+            <i class="bi bi-patch-check-fill text-primary fs-5 flex-shrink-0"></i>
+            <div>
+              <span class="fw-semibold">交通部觀光署核可旅行業</span>
+              <small class="d-block text-muted">甲種旅行業，執照字號：甲 12345678</small>
+            </div>
+          </li>
+          <li class="list-group-item d-flex align-items-center gap-3">
+            <i class="bi bi-shield-fill-check text-success fs-5 flex-shrink-0"></i>
+            <div>
+              <span class="fw-semibold">旅客安全保障計劃</span>
+              <small class="d-block text-muted">每位旅客意外保障 NT$200 萬，零安全糾紛記錄</small>
+            </div>
+          </li>
+          <li class="list-group-item d-flex align-items-center gap-3">
+            <i class="bi bi-award-fill text-warning fs-5 flex-shrink-0"></i>
+            <div>
+              <span class="fw-semibold">連續 5 年旅遊金質獎得主</span>
+              <small class="d-block text-muted">2020–2026 年度台灣旅遊業品質最高榮譽</small>
+            </div>
+          </li>
+          <li class="list-group-item d-flex align-items-center gap-3">
+            <i class="bi bi-headset text-info fs-5 flex-shrink-0"></i>
+            <div>
+              <span class="fw-semibold">365 天 24 小時中文緊急支援</span>
+              <small class="d-block text-muted">旅途中遇到任何狀況，隨時致電獲得協助</small>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="col-lg-6">
+        <!-- Timeline — 發展歷程 -->
+        <h5 class="fw-bold mb-4"><i class="bi bi-clock-history me-2 text-primary"></i>發展歷程</h5>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <span class="badge bg-primary mb-1">2011</span>
+            <h6 class="fw-bold">旅遊王國創立</h6>
+            <p class="text-muted small mb-0">3 人團隊在台北成立，主打日本精品行程，首年服務旅客 200 人。</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <span class="badge bg-primary mb-1">2014</span>
+            <h6 class="fw-bold">業務拓展至東南亞</h6>
+            <p class="text-muted small mb-0">新增峇里島、泰國、馬來西亞等東南亞路線，年服務旅客突破 5,000 人。</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <span class="badge bg-primary mb-1">2017</span>
+            <h6 class="fw-bold">進軍歐洲市場</h6>
+            <p class="text-muted small mb-0">歐洲精品旅遊部門成立，推出瑞士、義大利等高端文化行程。</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <span class="badge bg-primary mb-1">2020</span>
+            <h6 class="fw-bold">首屆旅遊金質獎</h6>
+            <p class="text-muted small mb-0">榮獲交通部觀光署旅遊金質獎，正式成為台灣頂級旅行社之一。</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <span class="badge bg-warning text-dark mb-1">2026</span>
+            <h6 class="fw-bold">線上訂購平台全面升級</h6>
+            <p class="text-muted small mb-0">推出全新官網與行動 App，旅客可 24 小時自助完成訂購流程。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="border-2 border-light mx-5">
+
+<!-- ==============================================
+     TEAM MEMBERS — 團隊成員（Card）
+=============================================== -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold section-title">認識我們的團隊</h2>
+      <p class="text-muted mt-3">每一位成員都是旅遊愛好者，用親身體驗為您規劃最棒的行程</p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+
+      <!-- Team Card 1 -->
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card team-card border-0 shadow-sm text-center p-4 h-100">
+          <figure class="figure mb-3">
+            <img src="https://picsum.photos/id/1005/200/200" class="rounded-circle mx-auto d-block border border-3 border-primary" alt="張凱富">
+            <figcaption class="figure-caption text-center mt-2 small text-muted">執行長</figcaption>
+          </figure>
+          <h5 class="fw-bold mb-1">張凱富</h5>
+          <p class="text-primary small mb-2">創辦人暨執行長</p>
+          <!-- Stack 垂直 -->
+          <div class="vstack gap-1 text-muted small mb-3">
+            <span><i class="bi bi-geo-alt me-1"></i>走遍 65 個國家</span>
+            <span><i class="bi bi-translate me-1"></i>中、英、日語流利</span>
+          </div>
+          <p class="card-text small text-muted">旅遊業 20 年資歷，專精亞太地區文化旅遊，相信旅行可以改變人生。</p>
+          <!-- Stack 水平（社群連結） -->
+          <div class="hstack gap-2 justify-content-center mt-auto">
+            <a href="#" class="btn btn-sm btn-outline-primary rounded-circle" style="width:34px;height:34px;padding:0;line-height:34px">
+              <i class="bi bi-linkedin"></i>
+            </a>
+            <a href="#" class="btn btn-sm btn-outline-dark rounded-circle" style="width:34px;height:34px;padding:0;line-height:34px">
+              <i class="bi bi-instagram"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Team Card 2 -->
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card team-card border-0 shadow-sm text-center p-4 h-100">
+          <figure class="figure mb-3">
+            <img src="https://picsum.photos/id/1011/200/200" class="rounded-circle mx-auto d-block border border-3 border-success" alt="林雅婷">
+            <figcaption class="figure-caption text-center mt-2 small text-muted">歐洲部總監</figcaption>
+          </figure>
+          <h5 class="fw-bold mb-1">林雅婷</h5>
+          <p class="text-success small mb-2">歐洲部門總監</p>
+          <div class="vstack gap-1 text-muted small mb-3">
+            <span><i class="bi bi-geo-alt me-1"></i>居住巴黎 8 年</span>
+            <span><i class="bi bi-translate me-1"></i>中、英、法、義語</span>
+          </div>
+          <p class="card-text small text-muted">法國巴黎大學文化研究碩士，對歐洲藝術與美食有深厚造詣。</p>
+          <div class="hstack gap-2 justify-content-center mt-auto">
+            <a href="#" class="btn btn-sm btn-outline-primary rounded-circle" style="width:34px;height:34px;padding:0;line-height:34px">
+              <i class="bi bi-linkedin"></i>
+            </a>
+            <a href="#" class="btn btn-sm btn-outline-dark rounded-circle" style="width:34px;height:34px;padding:0;line-height:34px">
+              <i class="bi bi-instagram"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Team Card 3 -->
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card team-card border-0 shadow-sm text-center p-4 h-100">
+          <figure class="figure mb-3">
+            <img src="https://picsum.photos/id/1012/200/200" class="rounded-circle mx-auto d-block border border-3 border-warning" alt="陳俊宏">
+            <figcaption class="figure-caption text-center mt-2 small text-muted">亞洲部總監</figcaption>
+          </figure>
+          <h5 class="fw-bold mb-1">陳俊宏</h5>
+          <p class="text-warning small mb-2">亞洲部門總監</p>
+          <div class="vstack gap-1 text-muted small mb-3">
+            <span><i class="bi bi-geo-alt me-1"></i>走遍日、韓、東南亞</span>
+            <span><i class="bi bi-translate me-1"></i>中、英、日、韓語</span>
+          </div>
+          <p class="card-text small text-muted">日本語言大學畢業，擁有日本文化觀光資格證照，日本行程規劃專家。</p>
+          <div class="hstack gap-2 justify-content-center mt-auto">
+            <a href="#" class="btn btn-sm btn-outline-primary rounded-circle" style="width:34px;height:34px;padding:0;line-height:34px">
+              <i class="bi bi-linkedin"></i>
+            </a>
+            <a href="#" class="btn btn-sm btn-outline-dark rounded-circle" style="width:34px;height:34px;padding:0;line-height:34px">
+              <i class="bi bi-instagram"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Team Card 4 -->
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card team-card border-0 shadow-sm text-center p-4 h-100">
+          <figure class="figure mb-3">
+            <img src="https://picsum.photos/id/1027/200/200" class="rounded-circle mx-auto d-block border border-3 border-info" alt="王美玲">
+            <figcaption class="figure-caption text-center mt-2 small text-muted">客服部總監</figcaption>
+          </figure>
+          <h5 class="fw-bold mb-1">王美玲</h5>
+          <p class="text-info small mb-2">客戶服務總監</p>
+          <div class="vstack gap-1 text-muted small mb-3">
+            <span><i class="bi bi-headset me-1"></i>客服資歷 12 年</span>
+            <span><i class="bi bi-translate me-1"></i>中、英、泰語</span>
+          </div>
+          <p class="card-text small text-muted">致力打造最溫暖的旅客服務體驗，每位旅客對她來說都是老朋友。</p>
+          <div class="hstack gap-2 justify-content-center mt-auto">
+            <a href="#" class="btn btn-sm btn-outline-primary rounded-circle" style="width:34px;height:34px;padding:0;line-height:34px">
+              <i class="bi bi-linkedin"></i>
+            </a>
+            <a href="#" class="btn btn-sm btn-outline-dark rounded-circle" style="width:34px;height:34px;padding:0;line-height:34px">
+              <i class="bi bi-instagram"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="border-2 border-light mx-5">
+
+<!-- ==============================================
+     AWARDS — 榮譽獎項
+=============================================== -->
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold section-title">榮譽與認證</h2>
+      <p class="text-muted mt-3">品質是我們最驕傲的承諾</p>
+    </div>
+    <div class="row g-3 justify-content-center">
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="award-badge text-center h-100">
+          <i class="bi bi-trophy-fill text-warning fs-1 d-block mb-2"></i>
+          <p class="fw-semibold small mb-0">旅遊金質獎</p>
+          <small class="text-muted">2020–2026</small>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="award-badge text-center h-100">
+          <i class="bi bi-patch-check-fill text-primary fs-1 d-block mb-2"></i>
+          <p class="fw-semibold small mb-0">ISO 9001 認證</p>
+          <small class="text-muted">品質管理</small>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="award-badge text-center h-100">
+          <i class="bi bi-shield-fill-check text-success fs-1 d-block mb-2"></i>
+          <p class="fw-semibold small mb-0">旅遊安全標章</p>
+          <small class="text-muted">交通部觀光署</small>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="award-badge text-center h-100">
+          <i class="bi bi-star-fill text-warning fs-1 d-block mb-2"></i>
+          <p class="fw-semibold small mb-0">Google 4.9 星</p>
+          <small class="text-muted">3,200+ 則評論</small>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="award-badge text-center h-100">
+          <i class="bi bi-award-fill text-danger fs-1 d-block mb-2"></i>
+          <p class="fw-semibold small mb-0">品牌卓越獎</p>
+          <small class="text-muted">台灣旅遊協會</small>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="award-badge text-center h-100">
+          <i class="bi bi-people-fill text-info fs-1 d-block mb-2"></i>
+          <p class="fw-semibold small mb-0">顧客滿意金獎</p>
+          <small class="text-muted">2024、2025 年</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================================
+     TESTIMONIALS — 旅客見證（Carousel）
+=============================================== -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold section-title">旅客真實心聲</h2>
+      <p class="text-muted mt-3">每一則評價，都是我們繼續努力的動力</p>
+    </div>
+
+    <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+      <div class="carousel-inner">
+
+        <!-- Slide 1 -->
+        <div class="carousel-item active">
+          <div class="row g-4 justify-content-center">
+            <div class="col-md-5">
+              <div class="card border-0 shadow-sm p-4 h-100">
+                <div class="d-flex align-items-center mb-3 gap-3">
+                  <img src="https://picsum.photos/id/1005/80/80" class="rounded-circle" width="56" height="56" alt="旅客">
+                  <div>
+                    <h6 class="mb-0 fw-bold">陳小姐</h6>
+                    <small class="text-muted">北海道行程・2026/01</small>
+                    <div class="text-warning small">★★★★★</div>
+                  </div>
+                </div>
+                <blockquote class="blockquote mb-0">
+                  <p class="text-muted small fst-italic mb-0">「這趟北海道之旅讓我大開眼界！導遊非常專業，行程規劃充實又舒適。已經是第三次選擇旅遊王國，每次都超過期待！」</p>
+                </blockquote>
+              </div>
+            </div>
+            <div class="col-md-5">
+              <div class="card border-0 shadow-sm p-4 h-100">
+                <div class="d-flex align-items-center mb-3 gap-3">
+                  <img src="https://picsum.photos/id/1012/80/80" class="rounded-circle" width="56" height="56" alt="旅客">
+                  <div>
+                    <h6 class="mb-0 fw-bold">林先生</h6>
+                    <small class="text-muted">義大利行程・2026/03</small>
+                    <div class="text-warning small">★★★★★</div>
+                  </div>
+                </div>
+                <blockquote class="blockquote mb-0">
+                  <p class="text-muted small fst-italic mb-0">「第一次去歐洲就選擇旅遊王國，完全不失望！飯店超棒、導遊親切又專業。最讓我感動的是，半夜行李遺失時客服立即幫我處理，真的太感謝了！」</p>
+                </blockquote>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="carousel-item">
+          <div class="row g-4 justify-content-center">
+            <div class="col-md-5">
+              <div class="card border-0 shadow-sm p-4 h-100">
+                <div class="d-flex align-items-center mb-3 gap-3">
+                  <img src="https://picsum.photos/id/1027/80/80" class="rounded-circle" width="56" height="56" alt="旅客">
+                  <div>
+                    <h6 class="mb-0 fw-bold">王家夫婦</h6>
+                    <small class="text-muted">馬爾地夫蜜月・2025/11</small>
+                    <div class="text-warning small">★★★★★</div>
+                  </div>
+                </div>
+                <blockquote class="blockquote mb-0">
+                  <p class="text-muted small fst-italic mb-0">「蜜月旅行選擇馬爾地夫，真的是人生最美好的回憶！水上屋日出、珊瑚礁潛水，每個細節旅遊王國都幫我們安排得完美無缺。」</p>
+                </blockquote>
+              </div>
+            </div>
+            <div class="col-md-5">
+              <div class="card border-0 shadow-sm p-4 h-100">
+                <div class="d-flex align-items-center mb-3 gap-3">
+                  <img src="https://picsum.photos/id/1025/80/80" class="rounded-circle" width="56" height="56" alt="旅客">
+                  <div>
+                    <h6 class="mb-0 fw-bold">黃老師</h6>
+                    <small class="text-muted">紐西蘭行程・2026/06</small>
+                    <div class="text-warning small">★★★★½</div>
+                  </div>
+                </div>
+                <blockquote class="blockquote mb-0">
+                  <p class="text-muted small fst-italic mb-0">「帶著 60 位學生參加畢業旅行，旅遊王國的團體服務讓我非常放心。從行前說明到全程接送，每一個環節都考慮得非常周全。」</p>
+                </blockquote>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="carousel-item">
+          <div class="row g-4 justify-content-center">
+            <div class="col-md-10">
+              <!-- 大型引言 Blockquote -->
+              <div class="card border-0 shadow-sm p-5 text-center">
+                <i class="bi bi-quote text-primary" style="font-size:3rem"></i>
+                <blockquote class="blockquote">
+                  <p class="fs-4 fst-italic text-secondary">
+                    旅遊王國不只是帶我去了峇里島，而是讓我在旅途中找回了對生活的熱情。
+                    那是任何導航都找不到的地方。
+                  </p>
+                  <footer class="blockquote-footer mt-3">
+                    <img src="https://picsum.photos/id/1023/60/60" class="rounded-circle me-2" width="40" height="40" alt="旅客">
+                    劉先生，<cite title="軟體工程師">軟體工程師・峇里島行程</cite>
+                  </footer>
+                </blockquote>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Carousel Controls -->
+      <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon bg-dark rounded-circle p-3" aria-hidden="true"></span>
+        <span class="visually-hidden">上一則</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon bg-dark rounded-circle p-3" aria-hidden="true"></span>
+        <span class="visually-hidden">下一則</span>
+      </button>
+
+      <!-- Indicators -->
+      <div class="carousel-indicators position-static mt-4">
+        <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="0" class="active bg-primary" aria-current="true" aria-label="1"></button>
+        <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="1" class="bg-primary" aria-label="2"></button>
+        <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="2" class="bg-primary" aria-label="3"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================================
+     PARTNERS — 合作夥伴
+=============================================== -->
+<section class="py-5 border-top">
+  <div class="container">
+    <p class="text-center text-muted small fw-semibold text-uppercase letter-spacing-2 mb-4">合作夥伴與認可機構</p>
+    <!-- Stack 水平 -->
+    <div class="hstack gap-4 justify-content-center flex-wrap">
+      <span class="text-muted fw-semibold opacity-50 fs-5">JAL 日本航空</span>
+      <span class="text-muted fw-semibold opacity-50 fs-5">Singapore Airlines</span>
+      <span class="text-muted fw-semibold opacity-50 fs-5">Marriott Hotels</span>
+      <span class="text-muted fw-semibold opacity-50 fs-5">Hilton</span>
+      <span class="text-muted fw-semibold opacity-50 fs-5">ANA</span>
+      <span class="text-muted fw-semibold opacity-50 fs-5">EVA Air</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================================
+     CTA — 加入我們
+=============================================== -->
+<section class="py-5" style="background:linear-gradient(135deg,#0077b6 0%,#023e8a 100%)">
+  <div class="container text-center text-white">
+    <h2 class="fw-bold mb-3">準備好出發了嗎？</h2>
+    <p class="mb-4 opacity-75 lead">讓旅遊王國為您規劃屬於您的夢想旅程</p>
+    <!-- Stack 水平 按鈕群 -->
+    <div class="hstack gap-3 justify-content-center flex-wrap">
+      <a href="packages.html" class="btn btn-warning btn-lg fw-bold px-5">
+        <i class="bi bi-suitcase2 me-2"></i>瀏覽行程
+      </a>
+      <a href="contact.html" class="btn btn-outline-light btn-lg px-5">
+        <i class="bi bi-envelope me-2"></i>聯絡我們
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==============================================
+     FOOTER（共用）
+=============================================== -->
+<footer class="bg-dark text-white pt-5 pb-3">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-12 col-md-4">
+        <h5 class="fw-bold mb-3"><i class="bi bi-globe-americas me-1 text-warning"></i>旅遊王國</h5>
+        <p class="text-muted small">專業旅遊服務超過 15 年，致力提供最優質、最安全、最難忘的旅遊體驗。</p>
+        <div class="d-flex gap-2 mt-3">
+          <a href="#" class="social-icon text-muted"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="social-icon text-muted"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-icon text-muted"><i class="bi bi-line"></i></a>
+          <a href="#" class="social-icon text-muted"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-md-2">
+        <h6 class="fw-semibold mb-3 text-white-50 text-uppercase small">探索</h6>
+        <ul class="list-unstyled small">
+          <li class="mb-2"><a href="destinations.html">熱門目的地</a></li>
+          <li class="mb-2"><a href="packages.html">旅遊套裝</a></li>
+          <li class="mb-2"><a href="packages.html#deals">限時優惠</a></li>
+          <li class="mb-2"><a href="booking.html">線上訂購</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-md-2">
+        <h6 class="fw-semibold mb-3 text-white-50 text-uppercase small">關於</h6>
+        <ul class="list-unstyled small">
+          <li class="mb-2"><a href="about.html">關於我們</a></li>
+          <li class="mb-2"><a href="contact.html">聯絡我們</a></li>
+          <li class="mb-2"><a href="#">加入我們</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-md-2">
+        <h6 class="fw-semibold mb-3 text-white-50 text-uppercase small">支援</h6>
+        <ul class="list-unstyled small">
+          <li class="mb-2"><a href="#">常見問題</a></li>
+          <li class="mb-2"><a href="#">取消政策</a></li>
+          <li class="mb-2"><a href="#">旅遊須知</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-md-2">
+        <h6 class="fw-semibold mb-3 text-white-50 text-uppercase small">聯絡</h6>
+        <ul class="list-unstyled small text-muted">
+          <li class="mb-2"><i class="bi bi-telephone me-2"></i>02-1234-5678</li>
+          <li class="mb-2"><i class="bi bi-clock me-2"></i>週一～六 9:00-18:00</li>
+        </ul>
+      </div>
+    </div>
+    <hr class="border-secondary mt-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+      <small class="text-muted">© 2026 旅遊王國 TravelKingdom. 版權所有</small>
+      <div class="d-flex gap-3">
+        <a href="#" class="text-muted small">隱私政策</a>
+        <a href="#" class="text-muted small">服務條款</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button id="backToTop" class="btn btn-primary rounded-circle shadow"
+        onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="bi bi-arrow-up"></i>
+</button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => new bootstrap.Tooltip(el));
+  window.addEventListener('scroll', () => {
+    document.getElementById('backToTop').style.display = window.scrollY > 400 ? 'flex' : 'none';
+  });
+</script>
+
+</body>
+</html>
